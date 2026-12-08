@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Daily Scent ver.0.0.19 -->
+<!-- Daily Scent ver.0.0.20 -->
 <html lang="ko" data-v="h">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="ver.0.0.19">
+<meta name="version" content="ver.0.0.20">
 <title>Daily Scent</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,30 @@ main{max-width:1100px;margin:0 auto;padding:0 14px 48px}main[hidden]{display:non
 .cm:last-child{border-bottom:0}
 .cm small{color:var(--mut);margin-left:8px;font-size:10px}
 .cm p{margin:4px 0 0;word-break:break-word;line-height:1.8}
+
+/* ver.0.0.20 — chat-style scent community */
+.talk{border:1px solid var(--ln);margin-top:64px}
+.talk .bar{border:0;border-bottom:1px solid var(--ln)}
+.talk .dbs{border:0;border-bottom:1px solid var(--ln);padding:10px 14px}
+.cm-form{border:0;border-bottom:1px solid var(--ln);padding:14px;display:grid;gap:9px;background:var(--bg)}
+.cm-form input,.cm-form textarea{border:1px solid var(--ln);border-radius:3px;padding:11px 12px}
+.cm-form textarea{min-height:72px;max-height:160px;resize:vertical}
+.cm-row{align-items:center}
+.cm-row .btn{min-width:86px}
+.cm-room-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);font-size:10px;color:var(--mut)}
+.cm-room-head strong{color:var(--fg);font-size:11px}
+.cm-list{height:min(56vh,520px);min-height:250px;overflow-y:auto;overscroll-behavior:contain;border:0;padding:14px;background:color-mix(in srgb,var(--bg) 96%,var(--fg))}
+.cm{display:flex;flex-direction:column;align-items:flex-start;max-width:min(82%,620px);width:fit-content;margin:0 0 13px;padding:9px 12px;border:1px solid var(--ln);border-radius:2px;background:var(--bg);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.cm .cm-meta{display:flex;gap:10px;align-items:baseline;font-size:10px}
+.cm .cm-meta b{font-size:11px;color:var(--fg)}
+.cm .cm-meta small{margin:0;color:var(--mut);font-size:9px}
+.cm p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+.cm-empty,.cm-loading,.cm-error{max-width:none;width:100%;margin:0;padding:24px 12px;text-align:center;border:0;background:transparent;color:var(--mut);box-shadow:none}
+.cm-more-wrap{padding:10px 14px;border-top:1px solid var(--ln)}
+.cm-more-wrap .btn{max-width:220px;margin:0 auto}
+.cm-status{font-size:10px;color:var(--mut)}
+@media(max-width:520px){.cm{max-width:92%}.cm-list{height:55vh;min-height:230px;padding:10px}.cm-form{padding:10px}}
+
 .qbar{max-width:560px;height:3px;background:var(--ln);margin:6px auto 22px}.qbar i{display:block;height:100%;background:var(--fg);transition:width .3s}
 .qq{max-width:560px;margin:0 auto 18px}
 .qopts{max-width:560px;margin:0 auto;display:grid;gap:8px}
@@ -176,7 +200,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 14px 28px;text-align:center}
   <div id="pBar"><i id="pFill"></i></div>
   <div class="p-ctrl"><button id="pPrev" aria-label="이전 곡">⏮</button><button id="pPlay" aria-label="재생/일시정지">▶</button><button id="pNext" aria-label="다음 곡">⏭</button><a id="pExt" href="#" target="_blank" rel="noopener">YouTube에서 전체 듣기 ↗</a></div>
 </div>
-<footer><p class="mb">MADE BY ME</p><nav class="big"><a href="#">INSTA</a><a href="#">SPOTIFY</a><a href="#">YOUTUBE</a><a href="#">EMAIL</a></nav><div class="fb"><span>DAILY SCENT <small style="font:10px 'Space Mono',monospace;color:var(--mut);margin-left:6px">ver.0.0.19</small></span><span>©2026</span></div></footer>
+<footer><p class="mb">MADE BY ME</p><nav class="big"><a href="#">INSTA</a><a href="#">SPOTIFY</a><a href="#">YOUTUBE</a><a href="#">EMAIL</a></nav><div class="fb"><span>DAILY SCENT <small style="font:10px 'Space Mono',monospace;color:var(--mut);margin-left:6px">ver.0.0.20</small></span><span>©2026</span></div></footer>
 
 <script>
 const S=[
@@ -299,7 +323,7 @@ async function diag(){
   try{await fetch(SB_URL+'/rest/v1/?apikey='+encodeURIComponent(SB_KEY),{mode:'no-cors'});return'서버 도달 O → Data API 꺼짐·CORS·권한 확인 필요'}
   catch(e){return'서버 도달 X → 네트워크·차단·프로젝트 일시중지'}
 }
-function tag(){return' · ver.0.0.19 · '+(location.protocol==='file:'?'file://':location.host)}
+function tag(){return' · ver.0.0.20 · '+(location.protocol==='file:'?'file://':location.host)}
 function fileHint(){return location.protocol==='file:'?' · 파일(file://)로 열면 브라우저가 막을 수 있어요. 배포 주소(https://sein1205.github.io/Daily-Scent/)에서 확인하세요':''}
 async function sbGet(path){
   const u=SB_URL+path+(path.includes('?')?'&':'?')+'apikey='+encodeURIComponent(SB_KEY);
@@ -575,48 +599,111 @@ function renderQz(){
 function openQz(){qz={i:-1,a:[]};show('q');renderQz()}
 function answerQz(j){qz.a[qz.i]=j;qz.i++;renderQz();scrollTo(0,0)}
 function backQz(){if(qz.i>0){qz.i--;renderQz();scrollTo(0,0)}}
-// ---- 익명 소통 공간 (comments 테이블: 누구나 읽기/쓰기, 로그인 불필요) ----
-const CM_PAGE=30;let cmOff=0,cmLast=0;
-function ago(s){const d=(Date.now()-new Date(s))/1000;if(d<60)return'방금 전';if(d<3600)return Math.floor(d/60)+'분 전';if(d<86400)return Math.floor(d/3600)+'시간 전';const x=new Date(s);return x.getFullYear()+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+String(x.getDate()).padStart(2,'0')}
-function cmHTML(c){return`<div class="cm"><b>${hx(c.nickname)}</b><small>${ago(c.created_at)}</small><p>${hx(c.body).replace(/\n/g,'<br>')}</p></div>`}
-async function errMsg(r){let m='';try{m=(await r.json()).message||''}catch(e){}return r.status+(r.status===404?' · comments 테이블 SQL을 실행했는지 확인해 주세요':m?' '+m:'')}
-async function loadComments(k,more){
-  const list=$('#cmList'),btn=$('#cmMore');if(!list)return;
-  if(!more){cmOff=0;list.innerHTML='<div class="cm">불러오는 중…</div>'}
+// ---- 향별 익명 채팅방 (comments 테이블: 누구나 읽기/쓰기) ----
+const CM_PAGE=40,CM_POLL_MS=8000;
+let cmOff=0,cmLast=0,cmPoll=null,cmLoading=false,cmIds=new Set(),cmCurrentKey='';
+function ago(s){
+  const d=(Date.now()-new Date(s))/1000;
+  if(d<60)return'방금 전';if(d<3600)return Math.floor(d/60)+'분 전';
+  if(d<86400)return Math.floor(d/3600)+'시간 전';
+  const x=new Date(s);return x.getFullYear()+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+String(x.getDate()).padStart(2,'0');
+}
+function cmHTML(c){
+  return `<div class="cm" data-cm-id="${hx(c.id)}"><div class="cm-meta"><b>${hx(c.nickname||'익명')}</b><small>${ago(c.created_at)}</small></div><p>${hx(c.body||'')}</p></div>`;
+}
+async function errMsg(r){
+  let j={};try{j=await r.json()}catch(e){}
+  const code=j.code||'',msg=j.message||j.error||'',hint=j.hint||'';
+  if(r.status===404){
+    if(code==='PGRST205'||/could not find the table|relation .* does not exist/i.test(msg))
+      return `404 · Supabase에서 public.comments 테이블을 찾지 못했어요. SQL Editor에서 제공한 comments 테이블 SQL을 실행하고 API 스키마 캐시를 새로고침해 주세요. (${code||msg})`;
+    return `404 · 요청 경로를 찾지 못했어요. Supabase Project URL과 Data API 설정을 확인해 주세요. ${msg}`;
+  }
+  if(r.status===401||r.status===403)
+    return `${r.status} · 읽기/쓰기 권한 또는 RLS 정책 문제예요. anon 역할의 SELECT/INSERT 정책과 GRANT를 확인해 주세요. ${msg}`;
+  return `${r.status}${code?' · '+code:''}${msg?' · '+msg:''}${hint?' · '+hint:''}`;
+}
+function cmSetStatus(message){const el=$('#cmStatus');if(el)el.textContent=message}
+function cmScrollBottom(){
+  const box=$('#cmList');if(box)box.scrollTop=box.scrollHeight;
+}
+function cmRenderRows(rows,where='append'){
+  const list=$('#cmList');if(!list)return;
+  const fresh=rows.filter(x=>!cmIds.has(String(x.id)));
+  fresh.forEach(x=>cmIds.add(String(x.id)));
+  if(!fresh.length)return;
+  const markup=fresh.map(cmHTML).join('');
+  if(where==='prepend')list.insertAdjacentHTML('afterbegin',markup);
+  else list.insertAdjacentHTML('beforeend',markup);
+}
+function cmQuery(k,offset=0,limit=CM_PAGE){
+  return sbGet('/rest/v1/comments?select=id,nickname,body,created_at&scent_key=eq.'+
+    encodeURIComponent(k)+'&order=created_at.desc&limit='+limit+'&offset='+offset);
+}
+async function loadComments(k,more=false){
+  const list=$('#cmList'),btn=$('#cmMore');if(!list||cmLoading)return;
+  cmLoading=true;
+  const oldHeight=list.scrollHeight,oldTop=list.scrollTop;
+  if(!more){cmOff=0;cmIds=new Set();list.innerHTML='<div class="cm cm-loading">대화 내용을 불러오는 중…</div>';if(btn)btn.hidden=true}
+  else cmSetStatus('이전 대화를 불러오는 중…');
   try{
-    const r=await sbGet('/rest/v1/comments?select=id,nickname,body,created_at&scent_key=eq.'+encodeURIComponent(k)+'&order=created_at.desc&limit='+CM_PAGE+'&offset='+cmOff);
+    const r=await cmQuery(k,cmOff,CM_PAGE);
     if(!r.ok)throw new Error(await errMsg(r));
     const rows=await r.json();
-    if(curScentIdx==null||S[curScentIdx].k!==k||!$('#cmList'))return;
+    if(cmCurrentKey!==k||!$('#cmList'))return;
+    const ordered=rows.slice().reverse();
     if(!more)list.innerHTML='';
-    list.insertAdjacentHTML('beforeend',rows.map(cmHTML).join(''));
+    cmRenderRows(ordered,more?'prepend':'append');
     cmOff+=rows.length;
-    if(!cmOff)list.innerHTML='<div class="cm">아직 글이 없어요. 첫 글을 남겨 보세요.</div>';
-    btn.hidden=rows.length<CM_PAGE;
+    if(!cmOff)list.innerHTML='<div class="cm cm-empty">아직 대화가 없어요. 첫 메시지를 남겨 보세요.</div>';
+    if(btn)btn.hidden=rows.length<CM_PAGE;
+    if(more)list.scrollTop=list.scrollHeight-oldHeight+oldTop;
+    else cmScrollBottom();
+    cmSetStatus('최신 대화 자동 확인 중 · 약 8초마다 새 메시지를 확인해요');
   }catch(e){
-    let x='';if(e instanceof TypeError)x=' / '+await diag();
-    list.innerHTML='<div class="cm">글을 불러오지 못했어요 ('+hx(e.message+x)+')'+diagLink('comments')+'</div>';btn.hidden=true;
-  }
+    if(cmCurrentKey===k){
+      list.innerHTML='<div class="cm cm-error">대화를 불러오지 못했어요.<br>'+hx(e.message)+'<br><small>아래 안내의 SQL을 실행한 뒤 다시 시도해 주세요.</small></div>';
+      if(btn)btn.hidden=true;cmSetStatus('연결 오류');
+    }
+  }finally{cmLoading=false}
+}
+async function pollComments(k){
+  if(cmCurrentKey!==k||cmLoading||!$('#cmList'))return;
+  try{
+    const r=await cmQuery(k,0,CM_PAGE);
+    if(!r.ok)throw new Error(await errMsg(r));
+    const rows=await r.json();
+    if(cmCurrentKey!==k||!$('#cmList'))return;
+    const list=$('#cmList');
+    const wasBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80;
+    cmRenderRows(rows.slice().reverse(),'append');
+    if(wasBottom)cmScrollBottom();
+    cmSetStatus('실시간 확인 중 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){cmSetStatus('새 메시지 확인 실패 · '+e.message)}
 }
 function initTalk(k){
+  if(cmPoll){clearInterval(cmPoll);cmPoll=null}
+  cmCurrentKey=k;cmOff=0;cmIds=new Set();cmLast=0;
   try{$('#cmNick').value=localStorage.getItem('ds_nick')||''}catch(e){}
   loadComments(k,false);
+  cmPoll=setInterval(()=>pollComments(k),CM_POLL_MS);
 }
 async function postComment(f){
   const msg=$('#cmMsg'),btn=$('#cmSubmit'),body=$('#cmBody').value.trim(),nick=($('#cmNick').value.trim()||'익명').slice(0,20);
   if($('#cmWeb').value||!body)return;
-  if(Date.now()-cmLast<10000){msg.textContent='잠시 후 다시 등록해 주세요 (10초 간격)';return}
-  btn.disabled=true;msg.textContent='등록 중…';
+  if(body.length>500){msg.textContent='메시지는 500자 이내로 작성해 주세요.';return}
+  if(Date.now()-cmLast<3000){msg.textContent='잠시 후 다시 등록해 주세요.';return}
+  btn.disabled=true;msg.textContent='전송 중…';
   try{
     const r=await fetch(SB_URL+'/rest/v1/comments',{method:'POST',headers:{...SB_HEAD,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({scent_key:f.dataset.k,nickname:nick,body:body.slice(0,500)})});
     if(!r.ok)throw new Error(await errMsg(r));
-    const row=(await r.json())[0];cmLast=Date.now();
+    const data=await r.json(),row=data[0];cmLast=Date.now();
     try{localStorage.setItem('ds_nick',nick==='익명'?'':nick)}catch(e){}
-    $('#cmBody').value='';msg.textContent='등록했어요';
-    const list=$('#cmList');if(!cmOff)list.innerHTML='';
-    list.insertAdjacentHTML('afterbegin',cmHTML(row));cmOff++;
-  }catch(e){msg.textContent='등록하지 못했어요 ('+e.message+')'}
-  btn.disabled=false;
+    $('#cmBody').value='';msg.textContent='전송했어요';
+    const list=$('#cmList');if(list){const empty=list.querySelector('.cm-empty');if(empty)list.innerHTML='';cmRenderRows([row],'append');cmScrollBottom()}
+    cmSetStatus('메시지를 보냈어요 · 새 대화는 자동으로 표시돼요');
+  }catch(e){msg.textContent='전송하지 못했어요 ('+e.message+')'}
+  finally{btn.disabled=false}
 }
 document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('#cmForm');if(f){e.preventDefault();postComment(f)}});
 function show(v){closePlayer();for(const k in V)V[k].hidden=k!==v;R.dataset.v=v;scrollTo(0,0);ly=0;pl=false}
@@ -667,11 +754,13 @@ function go(i){
 <div class="tape"><svg viewBox="0 0 320 200"><rect x="4" y="4" width="312" height="192" rx="14" fill="#fff" stroke="#111" stroke-width="1.5"/><rect x="28" y="20" width="264" height="92" rx="8" fill="${s.c[0]}"/><text x="160" y="62" text-anchor="middle" font-size="18" font-weight="700" fill="#111" font-family="Noto Sans KR,sans-serif">${s.ko}</text><text x="160" y="86" text-anchor="middle" font-size="10" fill="#333" font-family="Space Mono,monospace">side A / ${s.k.toLowerCase()}</text><rect x="86" y="124" width="148" height="50" rx="25" fill="#fff" stroke="#111"/>${reel(120)}${reel(200)}</svg></div>
 <div class="ls"><a href="${yt(s.k+' mix '+s.t[0])}" target="_blank" rel="noopener">YOUTUBE</a><a href="https://open.spotify.com/search/${encodeURIComponent(s.ko+' 플레이리스트')}" target="_blank" rel="noopener">SPOTIFY</a><a href="https://music.youtube.com/search?q=${encodeURIComponent(s.ko+' 플레이리스트')}" target="_blank" rel="noopener">YT MUSIC</a></div>
 </section>
-<section class="talk" style="margin-top:64px"><div class="bar" style="border-top:1px solid var(--ln)">TALK ABOUT ${s.k}</div>
-<div class="dbs">익명 게시판 · 이 향에 대한 정보와 후기를 자유롭게 나눠 주세요 (욕설·개인정보 금지, 부적절한 글은 관리자가 숨길 수 있어요)</div>
-<form class="cm-form" id="cmForm" data-k="${s.k}"><input id="cmNick" maxlength="20" placeholder="닉네임 (비워 두면 익명)" autocomplete="off"><input id="cmWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><textarea id="cmBody" maxlength="500" required placeholder="${s.ko} 향에 대한 정보나 후기를 남겨 주세요 (500자 이내)"></textarea><div class="cm-row"><span class="cm-msg" id="cmMsg"></span><button class="btn" type="submit" id="cmSubmit">등록</button></div></form>
-<div class="cm-list" id="cmList"><div class="cm">불러오는 중…</div></div>
-<button class="btn o" id="cmMore" hidden>더 보기</button></section>
+<section class="talk" style="margin-top:64px"><div class="bar">TALK ABOUT ${s.k}</div>
+<div class="dbs">익명 채팅방 · ${s.ko} 향에 대한 정보와 후기를 자유롭게 나눠 주세요 (욕설·개인정보 금지)</div>
+<div class="cm-room-head"><strong>● ${s.k} COMMUNITY</strong><span>ANONYMOUS CHAT</span></div>
+<form class="cm-form" id="cmForm" data-k="${s.k}"><input id="cmNick" maxlength="20" placeholder="닉네임 (비워 두면 익명)" autocomplete="off"><input id="cmWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><textarea id="cmBody" maxlength="500" required placeholder="${s.ko} 향에 대한 정보나 후기를 남겨 주세요 (500자 이내)"></textarea><div class="cm-row"><span class="cm-msg" id="cmMsg">500자 이내 · Enter 대신 등록 버튼을 눌러 전송</span><button class="btn" type="submit" id="cmSubmit">전송 ↑</button></div></form>
+<div class="cm-room-head"><span>CHAT HISTORY</span><span class="cm-status" id="cmStatus">연결 중…</span></div>
+<div class="cm-list" id="cmList" role="log" aria-live="polite" aria-label="${s.k} 채팅 기록"><div class="cm cm-loading">대화 내용을 불러오는 중…</div></div>
+<div class="cm-more-wrap"><button class="btn o" id="cmMore" hidden>↑ 이전 대화 불러오기</button></div></section>
 <div class="bar" style="margin-top:64px;border-top:1px solid var(--ln)">YOU MAY ALSO LIKE</div>
 <div class="prods">${S.map((x,k)=>k===i?'':`<button class="pc" data-i="${k}">${cap(x)}<small>${x.k}</small></button>`).join('')}</div>`;
   show('d');spin=[...document.querySelectorAll('.cd,.reel')];initTalk(s.k);

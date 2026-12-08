@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Daily Scent ver.0.0.17 -->
+<!-- Daily Scent ver.0.0.19 -->
 <html lang="ko" data-v="h">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="ver.0.0.17">
+<meta name="version" content="ver.0.0.19">
 <title>Daily Scent</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,32 @@ main{max-width:1100px;margin:0 auto;padding:0 14px 48px}main[hidden]{display:non
 .cm:last-child{border-bottom:0}
 .cm small{color:var(--mut);margin-left:8px;font-size:10px}
 .cm p{margin:4px 0 0;word-break:break-word;line-height:1.8}
+.qbar{max-width:560px;height:3px;background:var(--ln);margin:6px auto 22px}.qbar i{display:block;height:100%;background:var(--fg);transition:width .3s}
+.qq{max-width:560px;margin:0 auto 18px}
+.qopts{max-width:560px;margin:0 auto;display:grid;gap:8px}
+.qopts .btn{text-align:left;margin:0;padding:14px 16px;font-weight:400;line-height:1.6}
+.qopts .btn.on{background:var(--fg);color:var(--bg)}
+:root[data-v="q"] .mb,:root[data-v="q"] .big{display:none}
+:root[data-v="q"] .fb{margin-top:44px;padding-top:16px;border-top:1px solid var(--ln)}
+.qimg{display:flex;justify-content:center;margin:30px auto 0;max-width:560px}
+.qone{width:min(240px,72vw);height:132px;overflow:hidden;border:1px solid var(--ln)}
+.qone svg,.qt svg{display:block;width:100%;height:100%}
+.qstrip{display:flex;gap:8px;justify-content:center}
+.qstrip figure{margin:0;width:78px}
+.qt{width:78px;height:78px;overflow:hidden;border:1px solid var(--ln)}
+.qstrip figcaption{text-align:center}
+.qbot{display:flex;gap:14px;align-items:flex-end;justify-content:center}.qbot svg{width:44px;height:62px}
+.qcd{position:relative;width:112px;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--ln)}
+.qcd svg{display:block;width:100%;height:100%;animation:sp 9s linear infinite}
+.qcd i{position:absolute;inset:38%;border-radius:50%;background:var(--bg);box-shadow:0 0 0 4px rgba(255,255,255,.55)}
+.qbk{all:unset;cursor:pointer;color:var(--mut);display:block;margin:22px auto 0;font-size:11px;text-align:center}
+.qbk:hover{color:var(--fg)}
+.qres{max-width:560px;margin:0 auto;text-align:center}
+.qres svg{width:170px;display:block;margin:6px auto 14px}
+.qres p{text-align:left;margin:0 0 12px}.qres p.tg{text-align:center}
+.qchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.qchips .btn{width:auto;margin:0;padding:8px 14px}
+@media(max-width:400px){.hd{padding:9px 10px}.hd button{margin-left:11px}}
 .prods{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);overflow-x:auto;border:1px solid var(--ln);border-top:0;scroll-snap-type:x mandatory}
 .pc{all:unset;box-sizing:border-box;display:block;cursor:default;text-align:center;padding:22px 10px;border-right:1px solid var(--ln);scroll-snap-align:start}
 button.pc{cursor:pointer}
@@ -124,11 +150,12 @@ footer{max-width:1100px;margin:0 auto;padding:0 14px 28px;text-align:center}
 </style>
 </head>
 <body>
-<header class="hd"><button id="hm">⌂ HOME</button><span><button id="ab">ABOUT</button><button id="ct">CONTACT</button><button id="myBtn" hidden>MY</button><button id="authBtn">LOGIN</button></span></header>
+<header class="hd"><button id="hm">⌂ HOME</button><span><button id="qz">TEST</button><button id="ab">ABOUT</button><button id="ct">CONTACT</button><button id="myBtn" hidden>MY</button><button id="authBtn">LOGIN</button></span></header>
 <main id="vh"></main>
 <main id="vd" hidden></main>
 <main id="va" hidden></main>
 <main id="vm" hidden></main>
+<main id="vq" hidden></main>
 <div id="authModal" hidden>
   <div class="am-card">
     <button id="amClose" aria-label="닫기">✕</button>
@@ -149,7 +176,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 14px 28px;text-align:center}
   <div id="pBar"><i id="pFill"></i></div>
   <div class="p-ctrl"><button id="pPrev" aria-label="이전 곡">⏮</button><button id="pPlay" aria-label="재생/일시정지">▶</button><button id="pNext" aria-label="다음 곡">⏭</button><a id="pExt" href="#" target="_blank" rel="noopener">YouTube에서 전체 듣기 ↗</a></div>
 </div>
-<footer><p class="mb">MADE BY ME</p><nav class="big"><a href="#">INSTA</a><a href="#">SPOTIFY</a><a href="#">YOUTUBE</a><a href="#">EMAIL</a></nav><div class="fb"><span>DAILY SCENT <small style="font:10px 'Space Mono',monospace;color:var(--mut);margin-left:6px">ver.0.0.17</small></span><span>©2026</span></div></footer>
+<footer><p class="mb">MADE BY ME</p><nav class="big"><a href="#">INSTA</a><a href="#">SPOTIFY</a><a href="#">YOUTUBE</a><a href="#">EMAIL</a></nav><div class="fb"><span>DAILY SCENT <small style="font:10px 'Space Mono',monospace;color:var(--mut);margin-left:6px">ver.0.0.19</small></span><span>©2026</span></div></footer>
 
 <script>
 const S=[
@@ -194,7 +221,7 @@ t:["Midnight City|M83","Blinding Lights|The Weeknd","Redbone|Childish Gambino","
 ["Vanilla Twilight|Owl City","Peaches|Justin Bieber","Strawberry Fields Forever|The Beatles","Sweet Nothing|Calvin Harris","Dessert|Dawin"],
 ["Sail|AWOLNATION","Beyond the Sea|Bobby Darin","Surfin' U.S.A.|The Beach Boys","Pacific Coast Highway|Marina","California Dreamin'|The Mamas & the Papas"],
 ["Nights|Frank Ocean","Video Games|Lana Del Rey","Let's Get It On|Marvin Gaye","Cherry|Lana Del Rey","Only Love Can Hurt Like This|Paloma Faith"]].forEach((x,i)=>S[i].t.push(...x));
-const $=q=>document.querySelector(q),R=document.documentElement,V={h:$('#vh'),d:$('#vd'),a:$('#va'),m:$('#vm')};
+const $=q=>document.querySelector(q),R=document.documentElement,V={h:$('#vh'),d:$('#vd'),a:$('#va'),m:$('#vm'),q:$('#vq')};
 let u=0,ang=0,ly=0,pl=false,spin=[];
 const fs=(n,m=15)=>{const x=Math.min(m,88/(n*.75));return`min(${x}vw,${x*10.5}px)`};
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
@@ -272,7 +299,7 @@ async function diag(){
   try{await fetch(SB_URL+'/rest/v1/?apikey='+encodeURIComponent(SB_KEY),{mode:'no-cors'});return'서버 도달 O → Data API 꺼짐·CORS·권한 확인 필요'}
   catch(e){return'서버 도달 X → 네트워크·차단·프로젝트 일시중지'}
 }
-function tag(){return' · ver.0.0.17 · '+(location.protocol==='file:'?'file://':location.host)}
+function tag(){return' · ver.0.0.19 · '+(location.protocol==='file:'?'file://':location.host)}
 function fileHint(){return location.protocol==='file:'?' · 파일(file://)로 열면 브라우저가 막을 수 있어요. 배포 주소(https://sein1205.github.io/Daily-Scent/)에서 확인하세요':''}
 async function sbGet(path){
   const u=SB_URL+path+(path.includes('?')?'&':'?')+'apikey='+encodeURIComponent(SB_KEY);
@@ -496,6 +523,58 @@ aud.addEventListener('play',syncPlayBtn);
 aud.addEventListener('pause',syncPlayBtn);
 aud.addEventListener('ended',()=>step(1));
 aud.addEventListener('timeupdate',()=>{if(aud.duration)$('#pFill').style.width=(aud.currentTime/aud.duration*100)+'%'});
+// ---- 나에게 맞는 향 찾기 테스트 (7문항 → 8가지 향 중 1개) ----
+const QZ=[
+{q:'주말 아침, 가장 하고 싶은 일은?',o:[['꽃 시장이나 공원을 천천히 산책하기',{FLORAL:2,GREEN:1}],['포근한 이불 속에서 늦잠 자기',{MUSK:2,GOURMAND:1}],['바다가 보이는 곳으로 드라이브 가기',{AQUATIC:2,CITRUS:1}],['조용한 서재나 서점에서 책 읽기',{WOODY:2,AMBER:1}]]},
+{q:'가장 좋아하는 계절은?',o:[['꽃이 피는 봄',{FLORAL:2,MUSK:1}],['햇살 쨍한 여름',{CITRUS:2,AQUATIC:1}],['낙엽 냄새 나는 가을',{WOODY:2,AMBER:1}],['따뜻한 음료가 생각나는 겨울',{GOURMAND:2,MUSK:1}]]},
+{q:'옷장에서 가장 자주 손이 가는 스타일은?',o:[['파스텔 톤이나 꽃무늬 옷',{FLORAL:2,GOURMAND:1}],['깔끔한 흰 셔츠와 베이직 아이템',{MUSK:2,CITRUS:1}],['린넨·어스 톤 같은 자연스러운 옷',{GREEN:2,WOODY:1}],['블랙이나 와인 컬러의 시크한 옷',{AMBER:2,GOURMAND:1}]]},
+{q:'가장 마음이 편해지는 공간은?',o:[['식물이 가득한 정원이나 숲',{GREEN:2,FLORAL:1}],['나무 가구가 있는 아늑한 방',{WOODY:2,MUSK:1}],['달콤한 냄새가 나는 디저트 카페',{GOURMAND:2,AMBER:1}],['탁 트인 바다나 테라스',{AQUATIC:2,CITRUS:1}]]},
+{q:'향수에서 가장 기대하는 느낌은?',o:[['상큼하고 가벼운 첫인상',{CITRUS:2,AQUATIC:1}],['달콤하고 포근한 온기',{GOURMAND:2,MUSK:1}],['깊고 은은하게 남는 잔향',{AMBER:2,WOODY:1}],['비 온 뒤 풀잎 같은 싱그러움',{GREEN:2,FLORAL:1}]]},
+{q:'지금 듣고 싶은 노래 분위기는?',o:[['밝고 통통 튀는 팝',{CITRUS:2,FLORAL:1}],['잔잔한 어쿠스틱·포크',{WOODY:2,GREEN:1}],['몽환적인 밤 감성 R&B',{AMBER:2,GOURMAND:1}],['청량한 여름 바다 노래',{AQUATIC:2,MUSK:1}]]},
+{q:'다른 사람에게 어떤 사람으로 기억되고 싶나요?',o:[['싱그럽고 에너지 넘치는 사람',{GREEN:2,AQUATIC:1}],['다정하고 편안한 사람',{MUSK:2,GOURMAND:1}],['우아하고 사랑스러운 사람',{FLORAL:2,AQUATIC:1}],['신비롭고 깊이 있는 사람',{AMBER:2,WOODY:1}]]}
+];
+const QMAX={};S.forEach(s=>QMAX[s.k]=QZ.reduce((n,q)=>n+Math.max(...q.o.map(o=>o[1][s.k]||0)),0));
+let qz={i:-1,a:[]};
+function qzRank(){
+  const sc={};S.forEach(s=>sc[s.k]={k:s.k,s:0,p:0,last:-1});
+  qz.a.forEach((oi,qi)=>{const w=QZ[qi].o[oi][1];for(const k in w){sc[k].s+=w[k];if(w[k]===2){sc[k].p++;sc[k].last=qi}}});
+  return Object.values(sc).sort((a,b)=>b.s-a.s||b.p-a.p||b.last-a.last);
+}
+// ---- 향 찾기 테스트 일러스트 ----
+const SP=k=>S.find(s=>s.k===k);
+function qzBottles(){return`<div class="qbot">${['CITRUS','GOURMAND','AMBER','GREEN'].map((k,j)=>bottle(SP(k),j)).join('')}</div>`}
+function qzCloset(){
+  const xs=[40,80,120,160],col=['#f6c1cf','#f4f1ea','#b7d7a0','#3a3330'];
+  return`<div class="qone"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><rect width="200" height="120" fill="#e9e4da"/><path d="M12 20H188" stroke="#7a7165" stroke-width="3" stroke-linecap="round"/>${xs.map((x,i)=>`<path d="M${x} 20V25M${x-9} 31L${x} 25L${x+9} 31" fill="none" stroke="#7a7165" stroke-width="1.5"/><path d="M${x-18} 46L${x-10} 31H${x+10}L${x+18} 46L${x+11} 52L${x+8} 47V92H${x-8}V47L${x-11} 52Z" fill="${col[i]}" stroke="#7a7165"/>`).join('')}</svg></div>`;
+}
+function qzArt(i){
+  const one=(k,w)=>`<div class="qone">${ph(SP(k),w,1)}</div>`;
+  const strip=a=>`<div class="qstrip">${a.map(([k,w,c])=>`<figure><div class="qt">${ph(SP(k),w,1)}</div><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
+  return[
+    ()=>one('MUSK','일요일 아침'),
+    ()=>strip([['FLORAL','봄 산책','봄'],['CITRUS','여름 낮','여름'],['WOODY','가을 저녁','가을'],['GOURMAND','겨울 카페','겨울']]),
+    ()=>qzCloset(),
+    ()=>strip([['GREEN','숲길','정원·숲'],['WOODY','서재','서재'],['GOURMAND','디저트','카페'],['AQUATIC','여름 바다','바다']]),
+    ()=>qzBottles(),
+    ()=>`<div class="qcd">${sc(SP('AMBER'),2)}<i></i></div>`,
+    ()=>one('FLORAL','첫 만남')
+  ][i]();
+}
+// ---- end 향 찾기 테스트 일러스트 ----
+function renderQz(){
+  const head=`<h1 class="tt" style="font-size:${fs(15,12)}">FIND YOUR SCENT</h1>`;
+  if(qz.i<0){V.q.innerHTML=head+'<p class="tg">7 QUESTIONS — 향을 몰라도 괜찮아요</p><div class="qres"><p>일곱 가지 질문에 편하게 답해 주세요. 평소 좋아하는 분위기와 취향을 바탕으로, 8가지 향 중에서 나와 가장 잘 어울리는 향을 찾아 드려요. 정답은 없어요!</p><button class="btn o" id="qStart">START →</button></div><div class="qimg">'+qzBottles()+'</div>';return}
+  if(qz.i<QZ.length){
+    const Q=QZ[qz.i];
+    V.q.innerHTML=head+`<span class="lb" style="text-align:center">Q ${qz.i+1} / ${QZ.length}</span><div class="qbar"><i style="width:${qz.i/QZ.length*100}%"></i></div><p class="tg qq">${Q.q}</p><div class="qopts">${Q.o.map((o,j)=>`<button class="btn o${qz.a[qz.i]===j?' on':''}" data-qo="${j}">${o[0]}</button>`).join('')}</div>`+(qz.i>0?'<button class="qbk" id="qBack">← 이전 질문</button>':'')+`<div class="qimg">${qzArt(qz.i)}</div>`;
+    return;
+  }
+  const r=qzRank(),pc=x=>Math.round(x.s/QMAX[x.k]*100),idx=x=>S.findIndex(v=>v.k===x.k),top=r[0],i=idx(top),s=S[i];
+  V.q.innerHTML=`<span class="lb" style="text-align:center;margin-top:26px">YOUR SCENT</span><h1 class="tt" style="font-size:${fs(s.k.length)}">${s.k}</h1><div class="qres">${cap(s)}<p class="tg">${s.ko} 향 · 일치도 ${pc(top)}%</p><p>${s.d}</p><p class="lb">NOTES: ${s.n.join(', ')} / MOOD: ${s.m}</p><p class="lb">추천 향수: ${s.p.slice(0,2).map(x=>x.split('|').slice(0,2).join(' ')).join(', ')}</p><button class="btn o" data-i="${i}">이 향 보러 가기 →</button><span class="lb" style="margin-top:24px">이 향도 어울려요</span><div class="qchips">${r.slice(1,3).map(x=>`<button class="btn o" data-i="${idx(x)}">${x.k} · ${pc(x)}%</button>`).join('')}</div><button class="qbk" id="qRe">↺ 다시 테스트하기</button></div>`;
+}
+function openQz(){qz={i:-1,a:[]};show('q');renderQz()}
+function answerQz(j){qz.a[qz.i]=j;qz.i++;renderQz();scrollTo(0,0)}
+function backQz(){if(qz.i>0){qz.i--;renderQz();scrollTo(0,0)}}
 // ---- 익명 소통 공간 (comments 테이블: 누구나 읽기/쓰기, 로그인 불필요) ----
 const CM_PAGE=30;let cmOff=0,cmLast=0;
 function ago(s){const d=(Date.now()-new Date(s))/1000;if(d<60)return'방금 전';if(d<3600)return Math.floor(d/60)+'분 전';if(d<86400)return Math.floor(d/3600)+'시간 전';const x=new Date(s);return x.getFullYear()+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+String(x.getDate()).padStart(2,'0')}
@@ -612,6 +691,10 @@ $('#amForm').addEventListener('submit',async e=>{
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('#authBtn'))return authUser?doLogout():openAuth('login');
+  if(t.closest('#qz')||t.closest('#qRe'))return openQz();
+  if(t.closest('#qStart')){qz.i=0;renderQz();return scrollTo(0,0)}
+  const qo=t.closest('[data-qo]');if(qo)return answerQz(+qo.dataset.qo);
+  if(t.closest('#qBack'))return backQz();
   if(t.closest('#myBtn'))return showMy();
   const fb=t.closest('#favBtn');if(fb)return toggleFav(fb.dataset.k);
   if(t.closest('#amClose'))return closeAuth();
